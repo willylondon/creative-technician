@@ -1,4 +1,5 @@
-import { ArrowDownRight, Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowDownRight, ArrowRight, Check } from "lucide-react";
 import { offers } from "@/lib/offers";
 
 export default function ServicesSection() {
@@ -7,7 +8,7 @@ export default function ServicesSection() {
       <div className="site-container">
         <div className="section-marker"><span>01</span><p>Services &amp; pricing</p></div>
         <div className="profile-head">
-          <h2>Ways to<br /><span className="services-accent">work together.</span></h2>
+          <h2>Ways to <br /><span className="services-accent">work together.</span></h2>
           <p>
             Clear scopes and honest starting prices. Every project begins with a short call and a written proposal, so you know exactly what you get before anything is billed.
           </p>
@@ -34,6 +35,12 @@ export default function ServicesSection() {
               <a className="offer-cta data-hover" href="#contact" data-service={offer.id}>
                 {offer.cta} <ArrowDownRight aria-hidden="true" />
               </a>
+              <Link
+                href={`/services/${offer.slug}`}
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--paper-muted-mid)] underline underline-offset-4 hover:text-[var(--paper)]"
+              >
+                Full {offer.label.toLowerCase()} scope &amp; FAQs <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </article>
           ))}
         </div>

@@ -2,9 +2,12 @@ import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/posts";
 import { SITE_URL } from "@/lib/site";
 import { caseStudies } from "@/lib/case-studies";
+import { offers } from "@/lib/offers";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = getAllPosts();
+  // Only index client-relevant technical "builds" posts in the sitemap so
+  // personal /blog/life essays do not dilute domain topical focus.
+  const posts = getAllPosts().filter((post) => post.topic === "builds");
   // Listing pages change when a post is published, so date them by the newest
   // post instead of the build time (which made every page look edited daily).
   const newest = posts.map((p) => new Date(p.date)).find((d) => !Number.isNaN(d.getTime()));
@@ -27,18 +30,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    ...offers.map((offer) => ({
+      url: `${SITE_URL}/services/${offer.slug}`,
+      lastModified: newest,
+      changeFrequency: "monthly" as const,
+      priority: 0.95,
+    })),
     {
       url: `${SITE_URL}/blog`,
       lastModified: newest,
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    ...["builds", "life"].map((topic) => ({
-      url: `${SITE_URL}/blog/${topic}`,
+    {
+      url: `${SITE_URL}/blog/builds`,
       lastModified: newest,
       changeFrequency: "weekly" as const,
-      priority: 0.7,
-    })),
+      priority: 0.8,
+    },
     ...caseStudies.map((study) => ({
       url: `${SITE_URL}/work/${study.slug}`,
       changeFrequency: "monthly" as const,

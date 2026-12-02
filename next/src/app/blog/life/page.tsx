@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   title,
   description: topic.description,
   alternates: { canonical: "/blog/life" },
+  robots: { index: false, follow: true },
   openGraph: {
     type: "website",
     siteName: SITE_NAME,

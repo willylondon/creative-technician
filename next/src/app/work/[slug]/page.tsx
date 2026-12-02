@@ -56,14 +56,41 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
   const offer = offers.find((o) => o.id === study.service);
   const others = caseStudies.filter((s) => s.slug !== study.slug);
+  const studyUrl = `${SITE_URL}/work/${study.slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: study.title,
-    description: study.summary,
-    image: `${SITE_URL}${study.image.src}`,
-    author: { "@type": "Person", name: "Willard Wells", url: SITE_URL },
-    mainEntityOfPage: `${SITE_URL}/work/${study.slug}`,
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: study.title,
+        description: study.summary,
+        articleSection: "Case Study",
+        image: `${SITE_URL}${study.image.src}`,
+        author: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#person`,
+          name: "Willard Wells",
+          url: SITE_URL,
+        },
+        publisher: {
+          "@type": "ProfessionalService",
+          "@id": `${SITE_URL}/#business`,
+          name: SITE_NAME,
+          url: SITE_URL,
+        },
+        about: offer
+          ? [{ "@type": "Service", name: offer.label, url: `${SITE_URL}/services/${offer.slug}` }]
+          : undefined,
+        mainEntityOfPage: studyUrl,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: study.title, item: studyUrl },
+        ],
+      },
+    ],
   };
 
   return (
@@ -82,7 +109,18 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             <dl className="case-meta">
               <div><dt>Client</dt><dd>{study.client}</dd></div>
               <div><dt>When</dt><dd>{study.year}</dd></div>
-              <div><dt>Service</dt><dd>{offer?.label ?? "Custom"}</dd></div>
+              <div>
+                <dt>Service</dt>
+                <dd>
+                  {offer ? (
+                    <Link href={`/services/${offer.slug}`} className="underline underline-offset-4">
+                      {offer.label}
+                    </Link>
+                  ) : (
+                    "Custom"
+                  )}
+                </dd>
+              </div>
               <div><dt>Stack</dt><dd>{study.stack.join(" · ")}</dd></div>
             </dl>
 
@@ -157,7 +195,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         <section className="case-cta" id="contact">
           <div className="site-container">
             <p className="mono-label">Have a similar problem?</p>
-            <h2>Let’s make<br /><span>something work.</span></h2>
+            <h2>Let’s make <br /><span>something work.</span></h2>
             {offer && (
               <p>
                 {offer.label} projects start at <strong>{offer.price}</strong> {offer.priceNote}. Tell me what you’re dealing with and you’ll get a clear proposal within a few days.

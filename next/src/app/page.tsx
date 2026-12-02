@@ -135,8 +135,8 @@ export default async function Home() {
                 <span>IT brain · Creator hands · Coach discipline</span>
               </div>
               <h1 aria-label="Websites. Automation. AI training.">
-                <span>Websites.</span>
-                <span className="outline-type">Automation.</span>
+                <span>Websites.</span>{" "}
+                <span className="outline-type">Automation.</span>{" "}
                 <span>AI training.</span>
               </h1>
               <p className="hero-lede">
@@ -192,7 +192,7 @@ export default async function Home() {
           <div className="site-container" data-motion="section">
             <div className="section-marker section-marker-dark"><span>02</span><p>Selected work</p></div>
             <div className="work-head">
-              <h2>Not concepts.<br /><span>Working proof.</span></h2>
+              <h2>Not concepts. <br /><span>Working proof.</span></h2>
               <p>Projects selected to show range, judgment and the ability to move from a fuzzy problem to a usable result.</p>
             </div>
 
@@ -268,7 +268,7 @@ export default async function Home() {
             <div className="section-marker"><span>03</span><p>Experience</p></div>
             <div className="experience-layout">
               <div className="experience-intro">
-                <h2>Built on<br /><span>showing up.</span></h2>
+                <h2>Built on <br /><span>showing up.</span></h2>
                 <p>New tools expand the foundation. They do not replace it: listen, diagnose, explain, deliver, verify.</p>
                 <a className="text-link data-hover" href="/Willard-Wells-CV.pdf" download>Open the full résumé <ArrowRight aria-hidden="true" /></a>
                 <div className="cert-block"><small>CORE CREDENTIALS</small><strong>CompTIA A+ · Network+ · CCNA training</strong></div>
@@ -314,7 +314,7 @@ export default async function Home() {
           <section className="notes-section" data-motion="section">
             <div className="site-container">
               <div className="section-marker"><span>04</span><p>Field notes</p></div>
-              <div className="notes-head"><h2>The messy middle,<br />documented.</h2><Link href="/blog" className="text-link data-hover">Browse all notes <ArrowRight aria-hidden="true" /></Link></div>
+              <div className="notes-head"><h2>The messy middle, <br />documented.</h2><Link href="/blog" className="text-link data-hover">Browse all notes <ArrowRight aria-hidden="true" /></Link></div>
               <div className="notes-list">
                 {selectedPosts.map((post, index) => (
                   <Link key={post.slug} href={`/blog/${post.slug}`} className="note-row data-hover">
@@ -331,7 +331,7 @@ export default async function Home() {
           <div className="site-container contact-layout" data-motion="section">
             <div className="contact-copy">
               <p className="mono-label">Open channel / Kingston, Jamaica</p>
-              <h2>Let’s make<br /><span>something work.</span></h2>
+              <h2>Let’s make <br /><span>something work.</span></h2>
               <p>Need someone who can support what exists, improve what is struggling and build what comes next? I’d like to hear about it.</p>
               <p className="workshop-offer">
                 I also run <strong>hands-on AI workshops for teams</strong> — like the repeat engagements delivered for Jamaica Public Service. If your organisation wants staff who can actually use these tools,{" "}

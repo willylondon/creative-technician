@@ -49,6 +49,7 @@ export async function generateMetadata({
     title: `${post.title} | ${SITE_NAME}`,
     description: post.excerpt,
     alternates: { canonical },
+    robots: post.topic === "life" ? { index: false, follow: true } : undefined,
     openGraph: {
       type: "article",
       siteName: SITE_NAME,
@@ -91,23 +92,47 @@ export default async function PostPage({ params }: PostPageProps) {
   const related = getRelatedPosts(post.slug);
   const topic = POST_TOPICS.find((t) => t.id === post.topic);
   const offer = post.topic === "builds" ? offerForPost(post.title, post.categories) : undefined;
+  const postUrl = `${SITE_URL}/blog/${post.slug}`;
   const articleJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.excerpt,
-    datePublished: post.date,
-    dateModified: post.date,
-    image: post.coverImage ? `${SITE_URL}${post.coverImage}` : undefined,
-    author: {
-      "@type": "Person",
-      name: "Willard Wells",
-      url: SITE_URL,
-    },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${SITE_URL}/blog/${post.slug}`,
-    },
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: post.title,
+        description: post.excerpt,
+        articleSection: topic?.label ?? "Builds",
+        datePublished: post.date,
+        dateModified: post.date,
+        image: post.coverImage ? `${SITE_URL}${post.coverImage}` : undefined,
+        author: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#person`,
+          name: "Willard Wells",
+          url: SITE_URL,
+        },
+        publisher: {
+          "@type": "ProfessionalService",
+          "@id": `${SITE_URL}/#business`,
+          name: SITE_NAME,
+          url: SITE_URL,
+        },
+        about: offer
+          ? [{ "@type": "Thing", name: offer.label, url: `${SITE_URL}/services/${offer.slug}` }]
+          : undefined,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": postUrl,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+          { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
+        ],
+      },
+    ],
   };
 
   return (
@@ -168,7 +193,10 @@ export default async function PostPage({ params }: PostPageProps) {
                   <p className="mono-label">Need something like this built?</p>
                   <h2>{offer.title}</h2>
                   <p>
-                    {offer.label} projects start at <strong>{offer.price}</strong> {offer.priceNote}. Tell me what you’re dealing with and you’ll get a clear written proposal.
+                    <Link href={`/services/${offer.slug}`} className="underline underline-offset-4">
+                      {offer.label}
+                    </Link>{" "}
+                    projects start at <strong>{offer.price}</strong> {offer.priceNote}. Tell me what you’re dealing with and you’ll get a clear written proposal.
                   </p>
                   <div className="contact-quick">
                     <Link className="button button-dark data-hover" href={`/?service=${offer.id}#contact`}>
