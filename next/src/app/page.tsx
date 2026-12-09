@@ -293,12 +293,12 @@ export default async function Home() {
                   sizes="(max-width: 900px) 94vw, 1200px"
                 />
                 <Image
-                  src="/assets/images/jps-workshop-2026-2.webp"
-                  alt="JPS workshop participants applying AI tools on laptops and phones during the August 2026 session"
-                  width={1280}
-                  height={598}
+                  src="/assets/images/jps-workshop-2026/room.jpg"
+                  alt="JPS workshop participants applying AI tools on laptops during the hands-on session"
+                  width={960}
+                  height={1280}
                   loading="lazy"
-                  sizes="(max-width: 900px) 94vw, 1200px"
+                  sizes="(max-width: 900px) 94vw, 600px"
                 />
               </div>
               <figcaption>

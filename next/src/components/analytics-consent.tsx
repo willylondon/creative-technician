@@ -84,19 +84,20 @@ function SiteAnalyticsConsentControls() {
       {(consent === null || settingsOpen) && (
         <section
           aria-label="Cookie settings"
-          // Compact and anchored bottom-right on wider screens so it never covers
-          // the hero copy and calls to action on first load.
-          className="fixed inset-x-4 bottom-[max(5rem,env(safe-area-inset-bottom))] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-white/20 bg-[#101713] p-4 text-sm text-white shadow-2xl md:left-auto md:right-4 md:bottom-[max(1rem,env(safe-area-inset-bottom))] md:w-[24rem] md:max-h-[calc(100dvh-2rem)]"
+          className="fixed inset-x-3 bottom-[max(4.75rem,env(safe-area-inset-bottom))] mx-auto max-w-5xl rounded-xl border border-white/20 bg-[#101713]/95 px-4 py-3 text-sm text-white shadow-2xl backdrop-blur-md md:inset-x-6 md:bottom-[max(1rem,env(safe-area-inset-bottom))]"
           style={{ zIndex: 100 }}
         >
-          <p className="mb-1.5 text-base font-semibold">Your analytics choice</p>
-          <p className="leading-relaxed text-white/80">
-            Google Analytics, Ahrefs and Vercel Analytics stay off unless you allow them. Your choice is saved in this browser and can be changed in Cookie settings. <Link className="underline underline-offset-4" href="/privacy">Privacy policy</Link>
-          </p>
-          <div className="mt-3 flex flex-wrap gap-3">
-            <button type="button" onClick={() => choose("rejected")} className="rounded-lg border border-white/40 px-4 py-2 font-semibold hover:bg-white/10">Reject analytics</button>
-            <button type="button" onClick={() => choose("accepted")} className="rounded-lg border border-white/40 px-4 py-2 font-semibold hover:bg-white/10">Allow analytics</button>
-            {consent !== null && <button type="button" onClick={() => setSettingsOpen(false)} className="px-2 py-2 underline underline-offset-4">Close</button>}
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
+            <p className="leading-snug text-white/85">
+              <strong className="font-semibold text-white">Analytics choice:</strong>{" "}
+              Google Analytics, Ahrefs and Vercel Analytics stay off unless you allow them. Change anytime in Cookie settings.{" "}
+              <Link className="underline underline-offset-4 hover:text-cyan-300" href="/privacy">Privacy policy</Link>
+            </p>
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <button type="button" onClick={() => choose("rejected")} className="min-h-[40px] rounded-lg border border-white/35 px-3.5 py-1.5 text-xs font-semibold hover:bg-white/10">Reject</button>
+              <button type="button" onClick={() => choose("accepted")} className="min-h-[40px] rounded-lg border border-cyan-300/60 bg-cyan-300/15 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-cyan-300/25">Allow analytics</button>
+              {consent !== null && <button type="button" onClick={() => setSettingsOpen(false)} className="min-h-[40px] px-2 py-1.5 text-xs underline underline-offset-4">Close</button>}
+            </div>
           </div>
           <noscript>JavaScript is disabled, so optional analytics are off.</noscript>
         </section>

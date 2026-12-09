@@ -32,7 +32,7 @@ export default function SiteHeader() {
             <span className="brand-symbol" aria-hidden="true"><i />CT</span>
             <span className="brand-copy">
               <strong>The Creative Technician</strong>
-              <small>Willard Wells · Kingston, Jamaica</small>
+              <small>Willard Wells · Kingston<span className="brand-country">, Jamaica</span></small>
             </span>
           </Link>
 

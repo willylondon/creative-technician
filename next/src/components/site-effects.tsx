@@ -81,7 +81,9 @@ export default function SiteEffects() {
           heroBounds = hero?.getBoundingClientRect() ?? null;
         };
 
-        const move = (event: MouseEvent) => {
+        const move = (event: PointerEvent) => {
+          if (event.pointerType !== "mouse") return;
+          document.body.classList.add("cursor-active");
           dotX(event.clientX - 3);
           dotY(event.clientY - 3);
           ringX(event.clientX - 17);
@@ -95,11 +97,16 @@ export default function SiteEffects() {
           }
         };
 
-        window.addEventListener("mousemove", move, { passive: true });
+        const hideCursor = () => document.body.classList.remove("cursor-active");
+
+        window.addEventListener("pointermove", move, { passive: true });
+        document.documentElement.addEventListener("mouseleave", hideCursor);
         window.addEventListener("scroll", refreshBounds, { passive: true });
         window.addEventListener("resize", refreshBounds);
         cleanup.push(() => {
-          window.removeEventListener("mousemove", move);
+          document.body.classList.remove("cursor-active");
+          window.removeEventListener("pointermove", move);
+          document.documentElement.removeEventListener("mouseleave", hideCursor);
           window.removeEventListener("scroll", refreshBounds);
           window.removeEventListener("resize", refreshBounds);
         });

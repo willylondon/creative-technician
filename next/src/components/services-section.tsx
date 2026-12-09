@@ -37,7 +37,7 @@ export default function ServicesSection() {
               </a>
               <Link
                 href={`/services/${offer.slug}`}
-                className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--paper-muted-mid)] underline underline-offset-4 hover:text-[var(--paper)]"
+                className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-[var(--paper-muted-soft)] underline underline-offset-4 hover:text-[var(--paper)]"
               >
                 Full {offer.label.toLowerCase()} scope &amp; FAQs <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
