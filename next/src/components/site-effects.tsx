@@ -10,34 +10,33 @@ export default function SiteEffects() {
     const cleanup: Array<() => void> = [];
 
     if (!reduceMotion) {
+      // Hero intro, tape and scan only run where those elements exist (the
+      // redesigned homepage hero animates itself in CSS).
+      const has = (selector: string) => document.querySelector(selector) !== null;
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
-      intro
-        .fromTo(
+      if (has('[data-motion="hero-copy"]')) {
+        intro.fromTo(
           '[data-motion="hero-copy"] > *',
           { y: 26 },
           { y: 0, duration: 0.82, stagger: 0.09, clearProps: "transform" },
-        )
-        .fromTo(
+        );
+      }
+      if (has('[data-motion="hero-visual"]')) {
+        intro.fromTo(
           '[data-motion="hero-visual"]',
           { x: 24 },
           { x: 0, duration: 0.9, clearProps: "transform" },
           0.12,
         );
+      }
 
-      const tape = gsap.to(".signal-tape-track", {
-        xPercent: -50,
-        duration: 24,
-        ease: "none",
-        repeat: -1,
-      });
+      const tape = has(".signal-tape-track")
+        ? gsap.to(".signal-tape-track", { xPercent: -50, duration: 24, ease: "none", repeat: -1 })
+        : null;
 
-      const scan = gsap.to(".portrait-panel", {
-        "--scan-y": "78%",
-        duration: 3.1,
-        ease: "sine.inOut",
-        repeat: -1,
-        yoyo: true,
-      });
+      const scan = has(".portrait-panel")
+        ? gsap.to(".portrait-panel", { "--scan-y": "78%", duration: 3.1, ease: "sine.inOut", repeat: -1, yoyo: true })
+        : null;
 
       const revealNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-motion="section"], [data-motion="project"]'));
       const observer = new IntersectionObserver(
@@ -58,8 +57,8 @@ export default function SiteEffects() {
 
       cleanup.push(() => {
         intro.kill();
-        tape.kill();
-        scan.kill();
+        tape?.kill();
+        scan?.kill();
         observer.disconnect();
       });
     }
