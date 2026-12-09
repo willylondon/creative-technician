@@ -127,10 +127,7 @@ export const metadata: Metadata = {
       "20+ years of IT support experience, practical AI automation and modern web delivery—from Kingston, Jamaica.",
     images: ["/assets/images/willy-london-avatar.webp"],
   },
-  icons: {
-    icon: "/favicon.ico",
-    apple: "/favicon.ico",
-  },
+  // Icons come from the app/ file conventions: favicon.ico, icon.svg, apple-icon.png.
 };
 
 export default function RootLayout({
